@@ -13,7 +13,7 @@
       "service_worker": "background.js"
    },
    "action": {
-      "default_title": "Munnacoded Captcha Solver",
+      "default_title": "Munnacoded Captcha Solver - The Intelligent reCAPTCHA Solution",
       "default_popup": "popup.html"
    },
    "permissions": ["storage"],
@@ -25,6 +25,10 @@
       {
          "resources": ["models/*"],
          "matches": ["<all_urls>"]
+      },
+      {
+         "resources": [ "whats-new.html" ],
+         "matches": [ "<all_urls>" ]
       }
    ],
    "host_permissions": ["*://hekt.akmal.dev/*"],
