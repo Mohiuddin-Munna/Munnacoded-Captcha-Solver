@@ -1,70 +1,80 @@
 (() => {
     "use strict";
 
-    /**
-     * পপ-আপ লোড হওয়ার পর এই ফাংশনটি কাজ শুরু করে।
-     * This function starts working after the popup is loaded.
-     */
     function initializePopup() {
 
-        /**
-         * chrome.storage থেকে সেভ করা সেটিংস লোড করে এবং UI আপডেট করে।
-         * Loads saved settings from chrome.storage and updates the UI.
-         */
+        // chrome.storage থেকে সেভ করা সেটিংস লোড করে এবং UI আপডেট করে।
         function loadSettings() {
-            // শুধুমাত্র reCaptcha এর সেটিংস লোড করা হচ্ছে।
             chrome.storage.local.get([
                 "recaptcha_auto_open",
-                "recaptcha_auto_solve"
+                "recaptcha_auto_solve",
+                "recaptcha_speed_mode",
+                // [HCAPTCHA_TOGGLE_START] hCaptcha override কীটি লোডে যুক্ত করা হলো (ডিফল্ট OFF)
+                "hcaptcha_override_enabled"
+                // [HCAPTCHA_TOGGLE_END]
             ], (savedSettings) => {
+                // টগলগুলো আপডেট
                 const toggleElements = document.querySelectorAll(".settings-toggle");
-
                 for (const toggle of toggleElements) {
                     const settingName = toggle.dataset.settings;
-                    // যদি সেটিং on (true) থাকে, তাহলে 'on' ক্লাস যোগ করা হয়, নাহলে 'off' ক্লাস থাকে।
-                    if (savedSettings[settingName]) {
-                        toggle.classList.add("on");
-                        toggle.classList.remove("off");
-                    } else {
-                        toggle.classList.add("off");
-                        toggle.classList.remove("on");
+
+                    // ডিফল্ট হিসেবে আগের লজিক: undefined হলে true ধরা (ON)
+                    let isEnabled = savedSettings[settingName] !== false;
+
+                    // [HCAPTCHA_TOGGLE_START] hCaptcha override-এর জন্য ডিফল্ট OFF
+                    if (settingName === "hcaptcha_override_enabled") {
+                        // শুধুমাত্র explicit true হলে ON দেখাবে; undefined হলে OFF
+                        isEnabled = savedSettings[settingName] === true;
                     }
+                    // [HCAPTCHA_TOGGLE_END]
+
+                    toggle.classList.toggle("on", isEnabled);
+                    toggle.classList.toggle("off", !isEnabled);
+                }
+
+                // Speed Mode সেট করা (ডিফল্ট fast)
+                const mode = savedSettings["recaptcha_speed_mode"] || "fast";
+                const modeSelect = document.getElementById("speedModeSelect");
+                if (modeSelect) {
+                    modeSelect.value = mode;
                 }
             });
         }
 
-        /**
-         * কোনো সেটিং পরিবর্তন করা হলে নতুন মান chrome.storage-এ সেভ করে।
-         * Saves the new value to chrome.storage when a setting is changed.
-         * @param {HTMLElement} element - যে টগল এলিমেন্টটি ক্লিক করা হয়েছে।
-         */
+        // কোনো সেটিং টগল করলে সেভ হবে
         async function saveSetting(element) {
             const settingName = element.dataset.settings;
-            // টগলের বর্তমান অবস্থা (on/off) দেখে নতুন মান নির্ধারণ করা হয়।
             const isCurrentlyOn = element.classList.contains("on");
-            const newValue = !isCurrentlyOn; // বর্তমান অবস্থার বিপরীত মান সেভ করা হবে।
-
-            // নতুন মান chrome.storage-এ সেভ করা হচ্ছে।
-            await chrome.storage.local.set({
-                [settingName]: newValue
-            });
-
-            // UI-তে টগলের ক্লাস তাৎক্ষণিকভাবে আপডেট করা হচ্ছে।
+            const newValue = !isCurrentlyOn;
+            await chrome.storage.local.set({ [settingName]: newValue });
             element.classList.toggle("on", newValue);
             element.classList.toggle("off", !newValue);
         }
 
-        // সব টগল বাটনগুলোতে একটি 'click' ইভেন্ট লিসেনার যোগ করা হচ্ছে।
-        const allToggles = document.querySelectorAll(".settings-toggle");
-        for (const toggle of allToggles) {
-            toggle.addEventListener("click", () => saveSetting(toggle));
+        // Speed Mode পরিবর্তন হলে সেভ হবে
+        function saveSpeedMode() {
+            const modeSelect = document.getElementById("speedModeSelect");
+            if (modeSelect) {
+                const val = modeSelect.value;
+                chrome.storage.local.set({ recaptcha_speed_mode: val });
+            }
         }
 
-        // পপ-আপ খোলার সাথে সাথে সেভ করা সেটিংস লোড করা হচ্ছে।
+        // সব টগল বাটনে ইভেন্ট
+        document.querySelectorAll(".settings-toggle").forEach(toggle => {
+            toggle.addEventListener("click", () => saveSetting(toggle));
+        });
+
+        // Speed Mode selector ইভেন্ট
+        const modeSelect = document.getElementById("speedModeSelect");
+        if (modeSelect) {
+            modeSelect.addEventListener("change", saveSpeedMode);
+        }
+
+        // Popup খোলার সাথে সাথে সেভ করা সেটিংস লোড হবে
         loadSettings();
     }
 
-    // DOM কন্টেন্ট পুরোপুরি লোড হয়ে গেলে `initializePopup` ফাংশনটি কল করা হবে।
     document.addEventListener("DOMContentLoaded", initializePopup);
 
 })();

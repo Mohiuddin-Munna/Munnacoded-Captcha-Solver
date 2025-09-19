@@ -9,8 +9,8 @@
 body,
 html {
     width: 340px;
-    background-color: #0d1117; /* Dark background similar to your portfolio */
-    color: #c9d1d9; /* Light text color */
+    background-color: #0d1117;
+    color: #c9d1d9;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
 }
@@ -20,7 +20,7 @@ html {
     padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 16px; /* Adds space between elements */
+    gap: 16px;
 }
 
 /* --- Header --- */
@@ -29,7 +29,7 @@ html {
     align-items: center;
     gap: 12px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #30363d; /* Separator line */
+    border-bottom: 1px solid #30363d;
 }
 
 .header-logo {
@@ -40,12 +40,12 @@ html {
 .header-title {
     font-size: 20px;
     font-weight: 600;
-    color: #f0f6fc; /* Brighter title color */
+    color: #f0f6fc;
 }
 
 /* --- Settings Card --- */
 .settings-card {
-    background-color: #161b22; /* Card background color */
+    background-color: #161b22;
     border: 1px solid #30363d;
     border-radius: 8px;
     padding: 16px;
@@ -80,21 +80,22 @@ html {
 .setting-label {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     font-size: 14px;
     font-weight: 500;
+    color: #c9d1d9;
 }
 
 .setting-label svg {
-    color: #8b949e; /* Icon color */
+    color: #8b949e;
 }
 
 .setting-description {
     font-size: 12px;
-    color: #8b949e; /* Lighter color for descriptions */
-    padding-left: 26px; /* Align with the text of the setting label */
-    margin-top: -8px;
-    margin-bottom: 12px;
+    color: #8b949e;
+    padding-left: 4px;
+    margin-top: -6px;
+    margin-bottom: 10px;
 }
 
 /* --- Toggle Switch --- */
@@ -105,68 +106,72 @@ html {
     padding: 2px;
     transition: background-color 0.2s ease-in-out;
     cursor: pointer;
-    background-color: #30363d; /* Default off background */
+    background-color: #30363d;
 }
 
 .settings-toggle .toggle-circle {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background-color: #f0f6fc; /* Circle color */
+    background-color: #f0f6fc;
     transition: transform 0.2s ease-in-out;
 }
 
-/* Toggle 'ON' state */
 .settings-toggle.on {
-    background-color: #238636; /* Green accent for 'on' state */
+    background-color: #238636;
 }
 
 .settings-toggle.on .toggle-circle {
     transform: translateX(18px);
 }
 
-/* Toggle 'OFF' state */
 .settings-toggle.off .toggle-circle {
     transform: translateX(0);
 }
 
-/* --- Footer --- */
 /* --- Footer --- */
 .footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-top: 12px;
-    border-top: 1px solid #30363d; /* Separator line */
+    border-top: 1px solid #30363d;
     font-size: 11px;
     color: #8b949e;
 }
 
-.footer a, .footer .footer-link {
-    color: #58a6ff; /* Blue link color similar to your portfolio */
+.footer a {
+    color: #58a6ff;
     text-decoration: none;
     font-weight: 500;
     transition: text-decoration 0.2s ease;
 }
 
-.footer a:hover, .footer .footer-link:hover {
+.footer a:hover {
     text-decoration: underline;
 }
 
 .credits {
-    text-align: right; /* Credits text align to the right */
+    text-align: right;
 }
 
-/* --- Scrollbar (Optional but nice) --- */
-::-webkit-scrollbar {
-    width: 6px;
+/* --- Select Styling --- */
+select {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 4px 6px;
+    color: #c9d1d9;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
 }
 
-::-webkit-scrollbar-track {
-    background: transparent;
+select:hover {
+    border-color: #58a6ff;
 }
 
-::-webkit-scrollbar-thumb {
-    background: #30363d;
-    border-radius: 3px;
+select:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 0 2px rgba(88,166,255,0.3);
 }

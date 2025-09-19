@@ -1,255 +1,141 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What's New in Munnacoded Captcha Solver!</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0d1117;
-            --bg-light: #161b22;
-            --border-color: #30363d;
-            --text-primary: #f0f6fc;
-            --text-secondary: #8b949e;
-            --accent-blue: #58a6ff;
-            --accent-green: #3fb950;
-            --accent-red: #f85149;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What's New - Munnacoded Captcha Solver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0d1117;
+      --bg-light: #161b22;
+      --border-color: #30363d;
+      --text-primary: #f0f6fc;
+      --text-secondary: #8b949e;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+    }
 
-        /* --- Custom Scrollbar --- */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.2);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 5px;
-            border: 2px solid var(--bg-dark);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-blue);
-        }
+    /* --- Custom Scrollbar --- */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 5px;
+      border: 2px solid var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            background-color: var(--bg-light);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
-        }
-
-        header {
-            text-align: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 30px;
-            margin-bottom: 30px;
-        }
-
-        header img {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 15px;
-            border-radius: 18px;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            font-weight: 800;
-            background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin: 0;
-        }
-        
-        header p { font-size: 1.1em; margin-top: 10px; }
-
-        h2 {
-            font-size: 1.8em;
-            color: var(--text-primary);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-top: 40px;
-            margin-bottom: 25px;
-        }
-
-        p { font-size: 1.1em; }
-        strong { color: var(--accent-blue); font-weight: 600; }
-
-        .comparison-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .comparison-card {
-            background-color: var(--bg-dark);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 25px;
-        }
-
-        .comparison-card h3 {
-            font-size: 1.4em;
-            margin-top: 0;
-            margin-bottom: 15px;
-        }
-
-        .old-version h3 { color: var(--accent-red); }
-        .new-version h3 { color: var(--accent-green); }
-
-        ul { padding-left: 0; list-style: none; }
-        
-        li {
-            padding-left: 25px;
-            position: relative;
-            margin-bottom: 10px;
-            font-size: 1.05em;
-        }
-        
-        /* h3 এর আইকন (❌ এবং ✅) এর জন্য আলাদা স্টাইল */
-        .old-version ul li::before { 
-            content: '✓'; 
-            color: var(--accent-red); 
-            font-family: sans-serif;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-        .new-version ul li::before { 
-            content: '✓'; 
-            color: var(--accent-green);
-            font-family: sans-serif;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        /* অন্য সব li এর জন্য চিকন টিক চিহ্ন (✓) */
-        #how-it-works ul li::before { 
-            content: '✓'; 
-            color: var(--accent-green); 
-            font-weight: bold; 
-            position: absolute; 
-            left: 0;
-        }
-
-        .analogy {
-            background-color: rgba(88, 166, 255, 0.1);
-            border-left: 4px solid var(--accent-blue);
-            padding: 20px;
-            margin: 30px 0;
-            border-radius: 4px;
-            font-style: italic;
-        }
-        
-        .analogy p { margin: 0; }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.9em;
-        }
-        
-        .privacy-note {
-            font-size: 1em;
-            color: var(--text-secondary);
-            background-color: var(--bg-dark);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .comparison-section { grid-template-columns: 1fr; }
-            .container { padding: 30px 20px; }
-            h1 { font-size: 2em; }
-        }
-    </style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    }
+    header {
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+    }
+    header img {
+      width: 80px; height: 80px;
+      margin-bottom: 15px;
+      border-radius: 18px;
+    }
+    h1 {
+      font-size: 2.4em;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+    h2 {
+      font-size: 1.8em;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-top: 40px;
+      margin-bottom: 25px;
+    }
+    ul { padding-left: 0; list-style: none; }
+    li {
+      padding-left: 28px;
+      position: relative;
+      margin-bottom: 10px;
+      font-size: 1.05em;
+    }
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9em;
+    }
+    @media(max-width:768px){
+      .container { padding:30px 20px; }
+      h1{ font-size:2em;}
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <img src="icons/icon_128.png" alt="Extension Logo">
+      <h1>🚀 What's New in Munnacoded Captcha Solver</h1>
+      <p>নতুন ভার্সনে কি কি এসেছে দেখে নিন 👇</p>
+    </header>
+    
+    <section>
+      <h2>Version 1.1.0</h2>
+      <ul>
+        <li>✨ <b>Speed Mode Selector</b> – Safe / Fast / Ultra‑Fast popup‑এ যুক্ত করা হয়েছে।</li>
+        <li>🧭 <b>Simplified Settings</b> – Fail‑Limit ও Cooldown অপশন সরানো হয়েছে, সেটিংস এখন আরও সরল।</li>
+        <li>🧩 <b>hCaptcha Override (Toggle)</b> – Popup‑এ নতুন টগল; ON করলে hCaptcha sitekey টেস্ট‑কিতে রিপ্লেস হবে। ডিফল্ট: OFF (শুধু ডেমো/টেস্টিং-এর জন্য)।</li>
+        <li>🎯 <b>Enhanced Dynamic Delay</b> – নির্বাচিত Speed Mode অনুযায়ী ডিলে টিউন করা।</li>
+        <li>🛠️ <b>Background Stability</b> – ব্যাকগ্রাউন্ড মেসেজিং ও স্টেট হ্যান্ডলিং উন্নত।</li>
+        <li>🎨 <b>UI Polish</b> – ছোটখাটো উন্নতি ও ফিক্স।</li>
+      </ul>
+    </section>
 
-    <div class="container">
-        <header>
-            <img src="icons/icon_128.png" alt="Extension Logo">
-            <h1>Munnacoded Captcha Solver-এ স্বাগতম!</h1>
-            <p>আপনাদের জন্য নিয়ে এলাম ক্যাপচা সলভারের একটি সম্পূর্ণ নতুন এবং বুদ্ধিমান সংস্করণ।</p>
-        </header>
+    <section>
+      <h2>Older Updates</h2>
+      <ul>
+        <li>⚡ প্রাথমিক Dynamic Delay system (Cautious Mode সহ)</li>
+        <li>🔧 Background message handling improvements</li>
+      </ul>
+    </section>
 
-        <section>
-            <h2>কী নতুন এবং কেন এটি অন্যদের চেয়ে অনেক ভালো?</h2>
-            <p>অন্যান্য Captcha Solver গুলি কাজ করত, কিন্তু নতুন "Munnacoded" সংস্করণটি শুধু কাজই করে না, এটি <strong>চিন্তা করতে পারে!</strong> আমরা এটিকে গোড়া থেকে নতুন করে সাজিয়েছি যাতে আপনার ইন্টারনেট ব্যবহার আরও সহজ এবং নিরাপদ হয়।</p>
-
-            <div class="comparison-section">
-                <div class="comparison-card old-version">
-                    <h3>❌ অন্যদের সলভারের সমস্যা</h3>
-                    <ul>
-                        <li>কাজের গতি ছিল নির্দিষ্ট, যা সহজেই ধরা যেত।</li>
-                        <li>একবার ব্যর্থ হলে, একই ভুল বারবার করত।</li>
-                        <li>আপনাকে নিজে থেকে ডিলে টাইম সেট করতে হতো।</li>
-                        <li>ডিজাইন ছিল সাধারণ এবং কিছুটা জটিল।</li>
-                    </ul>
-                </div>
-                <div class="comparison-card new-version">
-                    <h3>✅ Munnacoded-এর সমাধান</h3>
-                    <ul>
-                        <li>মানুষের মতো কাজের গতি, যা ধরা প্রায় অসম্ভব।</li>
-                        <li>ভুল থেকে শিক্ষা নেয় এবং আরও সতর্ক হয়ে যায়।</li>
-                        <li>"ইনস্টল করুন আর ভুলে যান" - কোনো সেটিংসের ঝামেলা নেই!</li>
-                        <li>আধুনিক, সুন্দর এবং ব্যবহার করা খুব সহজ।</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works">
-            <h2>এটি কীভাবে এত স্মার্টভাবে কাজ করে?</h2>
-            <p>এর পেছনের মূল শক্তি হলো আমাদের নতুন <strong>"স্মার্ট ডিলে"</strong> সিস্টেম। ভাবুন, অন্যান্য এক্সটেনশনগুলো একটি রোবটের মতো, যা একই ছন্দে কাজ করে। কিন্তু নতুন সংস্করণটি একজন মানুষের মতো আচরণ করে:</p>
-            <ul>
-                <li><strong>একটু ভাবে:</strong> ক্যাপচা দেখার পর, এটি মানুষের মতোই প্রথমে একটু সময় নিয়ে নির্দেশ পড়ে।</li>
-                <li><strong>স্বাভাবিক গতিতে ক্লিক করে:</strong> প্রতিটি ছবিতে ক্লিক করার মাঝে এটি মানুষের মতো সামান্য ভিন্ন ভিন্ন সময় নেয়।</li>
-                <li><strong>যাচাই করে:</strong> সবশেষে, "Verify" বোতাম চাপার আগে এটি আরেকবার দেখে নেয়, ঠিক যেমন আমরা করি!</li>
-            </ul>
-             <p>আর যদি কখনো ভুল হয়? এটি আরও সতর্ক হয়ে যায় এবং পরেরবার আরও বেশি সময় নিয়ে কাজ করে। একে আমরা বলি <strong>"সতর্ক মোড"</strong>।</p>
-             <div class="privacy-note">
-                সবচেয়ে গুরুত্বপূর্ণ বিষয় হলো, এই সমস্ত কাজ আপনার ব্রাউজারের মধ্যেই সম্পন্ন হয়। আপনার কোনো তথ্যই বাইরে যায় না।
-             </div>
-        </section>
-
-        <section>
-            <h2>এটি বট ডিটেকশন কীভাবে এড়িয়ে যায়?</h2>
-            <p>অন্যান্য সিস্টেমগুলো একটি রাবার স্ট্যাম্পের মতো—প্রতিবার একই ছাপ। এই ধরনের প্যাটার্ন ওয়েবসাইটগুলোর জন্য শনাক্ত করা খুব সহজ।</p>
-            <div class="analogy">
-                <p>"নতুন সিস্টেমটি হলো একজন মানুষের সইয়ের মতো—প্রতিবার দেখতে প্রায় একই রকম, কিন্তু সামান্য ভিন্ন। এই অপ্রত্যাশিত আচরণই এটিকে বট ডিটেকশন সিস্টেমের রাডার থেকে আড়াল করে রাখে।"</p>
-            </div>
-            <p>এর ফলে, আপনার এক্সটেনশনটি অনেক বেশি নির্ভরযোগ্য এবং দীর্ঘ সময়ের জন্য কার্যকর থাকবে।</p>
-        </section>
-
-        <footer>
-            <p>আশা করি নতুন এই সংস্করণটি আপনার ভালো লাগবে। আপনার মূল্যবান সময় দেওয়ার জন্য ধন্যবাদ!</p>
-            <p>&copy; Munnacoded</p>
-        </footer>
-    </div>
-
+    <footer>
+      <p>© <span id="year"></span> Munnacoded Captcha Solver</p>
+    </footer>
+    
+    <script>
+      // আজকের সাল অটোমেটিক সেট হবে
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </div>
 </body>
 </html>

@@ -28,9 +28,6 @@
         <!-- Auto-Open Setting -->
         <div class="setting-item">
           <div class="setting-label">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-              <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM4.5 5.5a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zm0 2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zm0 2a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1h-4z" />
-            </svg>
             <span>Auto-Open</span>
           </div>
           <div class="settings-toggle" data-settings="recaptcha_auto_open">
@@ -44,10 +41,6 @@
         <!-- Auto-Solve Setting -->
         <div class="setting-item">
           <div class="setting-label">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-              <path d="M11.534 7.034a.5.5 0 0 0-.707-.707l-5.5 5.5a.5.5 0 0 0 .707.707l5.5-5.5z" />
-              <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z" />
-            </svg>
             <span>Auto-Solve</span>
           </div>
           <div class="settings-toggle" data-settings="recaptcha_auto_solve">
@@ -57,12 +50,41 @@
         <div class="setting-description">
           Automatically solves reCaptcha challenges.
         </div>
+
+        <!-- Speed Mode Selector -->
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>Speed Mode</span>
+          </div>
+          <select id="speedModeSelect">
+            <option value="safe">Safe (Slower)</option>
+            <option value="fast">Fast (Default)</option>
+            <option value="ultrafast">Ultra-Fast ⚡</option>
+          </select>
+        </div>
+        <div class="setting-description">
+          Choose reCaptcha solving speed.
+        </div>
+
+        <!-- [HCAPTCHA_TOGGLE_START] hCaptcha Override toggle -->
+        <div class="setting-item">
+          <div class="setting-label">
+            <span>hCaptcha Override</span>
+          </div>
+          <div class="settings-toggle" data-settings="hcaptcha_override_enabled">
+            <div class="toggle-circle"></div>
+          </div>
+        </div>
+        <div class="setting-description">
+          Replace hCaptcha sitekey with test key (for demo/testing). Default: Off
+        </div>
+        <!-- [HCAPTCHA_TOGGLE_END] -->
+
       </div>
     </div>
 
     <div class="footer">
       <div>Version 1.0.0</div>
-      <!-- নতুন লিঙ্কটি এখানে যোগ করা হয়েছে -->
       <a href="whats-new.html" class="footer-link" target="_blank">What's New?</a>
       <div class="credits">
         Credits to
@@ -70,6 +92,7 @@
       </div>
     </div>
   </div>
+
   <script src="popup.js"></script>
 </body>
 </html>
