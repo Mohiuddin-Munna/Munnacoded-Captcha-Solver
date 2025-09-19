@@ -4,75 +4,74 @@
 // 🔥 Dynamic Delay Utility + Mode from storage
 let cautiousMode = false;
 function dynamicDelay(type) {
-    return new Promise((resolve) => {
-        chrome.storage.local.get("recaptcha_speed_mode", (res) => {
-            const mode = res.recaptcha_speed_mode || "fast"; // default fast
-            let ranges;
-            if (mode === "safe") {
-                ranges = {
-                    initial: [1200, 2500],
-                    click: [300, 800],
-                    verify: [900, 2200]
-                };
-            } else if (mode === "ultrafast") {
-                ranges = {
-                    initial: [80, 150],
-                    click: [30, 80],
-                    verify: [80, 150]
-                };
-            } else { // fast
-                ranges = {
-                    initial: [200, 600],
-                    click: [80, 200],
-                    verify: [150, 450]
-                };
-            }
-
-            let [min, max] = ranges[type];
-            let delay = Math.floor(Math.random() * (max - min + 1)) + min;
-            if (cautiousMode) delay += 50;
-            setTimeout(resolve, delay);
-        });
+  return new Promise((resolve) => {
+    chrome.storage.local.get("recaptcha_speed_mode", (res) => {
+      const mode = res.recaptcha_speed_mode || "fast";
+      let ranges;
+      if (mode === "safe") {
+        ranges = {
+          initial: [700, 1200],
+          click:   [150, 300],
+          verify:  [450, 900]
+        };
+      } else if (mode === "ultrafast") {
+        ranges = {
+          initial: [40, 80],
+          click:   [15, 35],
+          verify:  [40, 80]
+        };
+      } else { // fast
+        ranges = {
+          initial: [120, 250],
+          click:   [50, 100],
+          verify:  [100, 200]
+        };
+      }
+      let [min, max] = ranges[type];
+      let delay = Math.floor(Math.random() * (max - min + 1)) + min;
+      if (cautiousMode) delay = Math.round(delay * 1.15);
+      setTimeout(resolve, delay);
     });
+  });
 }
 
-function r(t,n,r=!0){var i=t.bitmap.data;const[o,a,s]=[[],[],[]];for(let t=0;t<i.length;t+=4)o.push(i[t]),a.push(i[t+1]),s.push(i[t+2]);const u=o.concat(a,s),l=new Float32Array(u.map((t=>t/255)));if(r){const t=[.485,.456,.406],e=[.229,.224,.225];for(let n=0;n<l.length;n++)l[n]=(l[n]-t[n%3])/e[n%3]}const c=undefined;return new e.Tensor("float32",l,n)}async function i(t){const e=t.getBoundingClientRect();let n=0,r=0;const i=undefined,o=["mouseover","mouseenter",...new Array(Math.floor(10*Math.random())).fill("mousemove"),"mousedown","mouseup","click","mouseout"];for(let i=0;i<o.length;i++){const s=o[i],u=50+Math.floor(100*Math.random()),l=50+Math.floor(200*Math.random());"mouseenter"!==s&&"mouseout"!==s?(n=e.left+e.width/2,r=e.top+e.height/2):(n=e.left+("mouseenter"===s?0:e.width),r=e.top+("mouseenter"===s?0:e.height)),n+=10*Math.random()-5,r+=20*Math.random()-5;const c=undefined,h=new MouseEvent(s,{detail:"mouseover"===s?0:1,view:window,bubbles:!0,cancelable:!0,clientX:n,clientY:r,screenX:u,screenY:l,sourceCapabilities:new InputDeviceCapabilities({firesTouchEvents:!1})});t.dispatchEvent(h),await dynamicDelay("click")}}e.env.wasm.wasmPaths={"ort-wasm.wasm":`chrome-extension://${n}/dist/ort-wasm.wasm`,"ort-wasm-threaded.wasm":`chrome-extension://${n}/dist/ort-wasm-threaded.wasm`,"ort-wasm-simd.wasm":`chrome-extension://${n}/dist/ort-wasm-simd.wasm`,"ort-wasm-simd-threaded.wasm":`chrome-extension://${n}/dist/ort-wasm-simd-threaded.wasm`};const o=(t,e)=>(t[0]=t[0]>=0?t[0]:0,t[1]=t[1]>=0?t[1]:0,t[2]=t[0]+t[2]<=e?t[2]:e-t[0],t[3]=t[1]+t[3]<=e?t[3]:e-t[1],t);class a{static time(){return Date.now||(Date.now=()=>(new Date).getTime()),Date.now()}static sleep(t=1e3){return new Promise((e=>setTimeout(e,t)))}static async random_sleep(t,e){return dynamicDelay("click")}}
+function r(t,n,r=!0){var i=t.bitmap.data;const[o,a,s]=[[],[],[]];for(let t=0;t<i.length;t+=4)o.push(i[t]),a.push(i[t+1]),s.push(i[t+2]);const u=o.concat(a,s),l=new Float32Array(u.map((t=>t/255)));if(r){const t=[.485,.456,.406],e=[.229,.224,.225];for(let n=0;n<l.length;n++)l[n]=(l[n]-t[n%3])/e[n%3]}const c=undefined;return new e.Tensor("float32",l,n)}async function i(t){const e=t.getBoundingClientRect();let n=0,r=0;const i=undefined,o=["mouseover","mouseenter",...new Array(1+Math.floor(2*Math.random())).fill("mousemove"),"mousedown","mouseup","click","mouseout"];for(let i=0;i<o.length;i++){const s=o[i],u=50+Math.floor(100*Math.random()),l=50+Math.floor(200*Math.random());"mouseenter"!==s&&"mouseout"!==s?(n=e.left+e.width/2,r=e.top+e.height/2):(n=e.left+("mouseenter"===s?0:e.width),r=e.top+("mouseenter"===s?0:e.height)),n+=10*Math.random()-5,r+=20*Math.random()-5;const c=undefined,h=new MouseEvent(s,{detail:"mouseover"===s?0:1,view:window,bubbles:!0,cancelable:!0,clientX:n,clientY:r,screenX:u,screenY:l,sourceCapabilities:new InputDeviceCapabilities({firesTouchEvents:!1})});t.dispatchEvent(h),await dynamicDelay("click")}}e.env.wasm.wasmPaths={"ort-wasm.wasm":`chrome-extension://${n}/dist/ort-wasm.wasm`,"ort-wasm-threaded.wasm":`chrome-extension://${n}/dist/ort-wasm-threaded.wasm`,"ort-wasm-simd.wasm":`chrome-extension://${n}/dist/ort-wasm-simd.wasm`,"ort-wasm-simd-threaded.wasm":`chrome-extension://${n}/dist/ort-wasm-simd-threaded.wasm`};const o=(t,e)=>(t[0]=t[0]>=0?t[0]:0,t[1]=t[1]>=0?t[1]:0,t[2]=t[0]+t[2]<=e?t[2]:e-t[0],t[3]=t[1]+t[3]<=e?t[3]:e-t[1],t);class a{static time(){return Date.now||(Date.now=()=>(new Date).getTime()),Date.now()}static sleep(t=1e3){return new Promise((e=>setTimeout(e,t)))}static async random_sleep(t,e){return dynamicDelay("click")}}
 (async()=>{function s(){return null!==document.querySelector(".recaptcha-checkbox")}function u(){return null!==document.querySelector("#rc-imageselect")}function l(){i(document.querySelector("#recaptcha-anchor"))}function c(){return null!==document.querySelector(".rc-anchor-error-message")}function h(){return null!==document.querySelector(".rc-doscaptcha-header")}function f(){const t="true"===document.querySelector(".recaptcha-checkbox")?.getAttribute("aria-checked"),e=document.querySelector("#recaptcha-verify-button")?.disabled;return t||e}function d(t=15e3){return new Promise((async e=>{const n=a.time();for(;;){const r=document.querySelectorAll(".rc-imageselect-tile"),i=document.querySelectorAll(".rc-imageselect-dynamic-selected"),o=undefined;if(r.length>0&&0===i.length)return e(!0);if(a.time()-n>t)return e(!1);await dynamicDelay("initial")}}))}function p(t){return t?.src?.trim()}async function m(t){let e=null;return t.length>1?(e=t.slice(0,2).join(" "),e=e.replace(/\s+/g," ")?.trim()):e=e.join("\n"),e||null}let g=null;function b(t=500){return new Promise((e=>{let n=!1;const r=setInterval((async()=>{if(n)return;n=!0;const t=document.querySelector(".rc-imageselect-instructions")?.innerText?.split("\n")// 🔥 Dynamic Delay Utility + Mode from storage
 let cautiousMode = false;
 function dynamicDelay(type) {
-    return new Promise((resolve) => {
-        chrome.storage.local.get("recaptcha_speed_mode", (res) => {
-            const mode = res.recaptcha_speed_mode || "fast"; // default fast
-            let ranges;
-            if (mode === "safe") {
-                ranges = {
-                    initial: [1200, 2500],
-                    click: [300, 800],
-                    verify: [900, 2200]
-                };
-            } else if (mode === "ultrafast") {
-                ranges = {
-                    initial: [80, 150],
-                    click: [30, 80],
-                    verify: [80, 150]
-                };
-            } else { // fast
-                ranges = {
-                    initial: [200, 600],
-                    click: [80, 200],
-                    verify: [150, 450]
-                };
-            }
+  return new Promise((resolve) => {
+    chrome.storage.local.get("recaptcha_speed_mode", (res) => {
+      const mode = res.recaptcha_speed_mode || "fast"; // default fast
+      let ranges;
+      if (mode === "safe") {
+        ranges = {
+          initial: [700, 1200],
+          click:   [150, 300],
+          verify:  [450, 900]
+        };
+      } else if (mode === "ultrafast") {
+        ranges = {
+          initial: [40, 80],
+          click:   [15, 35],
+          verify:  [40, 80]
+        };
+      } else { // fast
+        ranges = {
+          initial: [120, 250],
+          click:   [50, 100],
+          verify:  [100, 200]
+        };
+      }
 
-            let [min, max] = ranges[type];
-            let delay = Math.floor(Math.random() * (max - min + 1)) + min;
-            if (cautiousMode) delay += 50; // cautious হলে একটু বাড়তি
-            setTimeout(resolve, delay);
-        });
+      let [min, max] = ranges[type];
+      let delay = Math.floor(Math.random() * (max - min + 1)) + min;
+      if (cautiousMode) delay = Math.round(delay * 1.15); // cautious হলে ~15% বাড়তি
+      setTimeout(resolve, delay);
     });
+  });
 }
 
-;let i=await m(t);if(!i)return void(n=!1);const o=3===t.length,a=document.querySelectorAll("table tr td");if(9!==a.length&&16!==a.length)return void(n=!1);const s=[],u=Array(a.length).fill(null);let l=null,c=!1,h=0;for(const t of a){const e=t?.querySelector("img");if(!e)return void(n=!1);const r=p(e);if(!r||""===r)return void(n=!1);e.naturalWidth>=300?l=r:100==e.naturalWidth&&(u[h]=r,c=!0),s.push(t),h++}c&&(l=null);const f=JSON.stringify([l,u]);if(g!==f)return g=f,clearInterval(r),n=!1,e({task:i,is_hard:o,cells:s,background_url:l,urls:u});n=!1}),t)}))}function y(){i(document.querySelector("#recaptcha-verify-button"))}function v(){i(document.querySelector("#recaptcha-reload-button"))}function _(){const t=[".rc-imageselect-incorrect-response"];for(const e of t)if(""===document.querySelector(e)?.style.display)return!0;return!1}function w(){const t=[".rc-imageselect-error-select-more",".rc-imageselect-error-dynamic-more",".rc-imageselect-error-select-something"];for(const e of t){const t=document.querySelector(e);if(""===t?.style.display||0===t?.tabIndex)return!0}return!1}function x(t){try{return t.classList.contains("rc-imageselect-tileselected")}catch{}return!1}async function T(){const t=undefined;!0===(await new Promise((t=>{chrome.runtime.sendMessage({type:"KV_GET",label:{key:"recaptcha_widget_visible",tab_specific:!0}},t)}))).value&&(f()?S||(S=!0):(S=!1,await dynamicDelay("initial"),l()))}
+;let i=await m(t);if(!i)return void(n=!1);const o=3===t.length,a=document.querySelectorAll("table tr td");if(9!==a.length&&16!==a.length)return void(n=!1);const s=[],u=Array(a.length).fill(null);let l=null,c=!1,h=0;for(const t of a){const e=t?.querySelector("img");if(!e)return void(n=!1);const r=p(e);if(!r||""===r)return void(n=!1);e.naturalWidth>=300?l=r:100==e.naturalWidth&&(u[h]=r,c=!0),s.push(t),h++}c&&(l=null);const f=JSON.stringify([l,u]);if(g!==f)return g=f,clearInterval(r),n=!1,e({task:i,is_hard:o,cells:s,background_url:l,urls:u});n=!1}),t)}))}function y(){i(document.querySelector("#recaptcha-verify-button"))}function v(){i(document.querySelector("#recaptcha-reload-button"))}function _(){const t=[".rc-imageselect-incorrect-response"];for(const e of t)if(""===document.querySelector(e)?.style.display)return!0;return!1}function w(){const t=[".rc-imageselect-error-select-more",".rc-imageselect-error-dynamic-more",".rc-imageselect-error-select-something"];for(const e of t){const t=document.querySelector(e);if(""===t?.style.display||0===t?.tabIndex)return!0}return!1}function x(t){try{if(!t)return!1;if(t.classList&&(t.classList.contains("rc-imageselect-tileselected")||t.classList.contains("rc-imageselect-dynamic-selected")))return!0;if(t.querySelector&&(t.querySelector(".rc-imageselect-tileselected")||t.querySelector(".rc-imageselect-dynamic-selected")))return!0;const e=t.querySelector&&t.querySelector('[role="button"][aria-pressed="true"],[aria-pressed="true"]');return!!e}catch(e){}return!1}async function T(){const t=undefined;!0===(await new Promise((t=>{chrome.runtime.sendMessage({type:"KV_GET",label:{key:"recaptcha_widget_visible",tab_specific:!0}},t)}))).value&&(f()?S||(S=!0):(S=!1,await dynamicDelay("initial"),l()))}
 async function E(s){
   try {
     // cooldown removed
@@ -111,7 +110,8 @@ async function E(s){
       const f=(await $.run({detection:l,config:L}))[$.outputNames[0]],d=(t,e)=>{var n=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(t);return n?[parseInt(n[1],16),parseInt(n[2],16),parseInt(n[3],16),e]:null},p=80,m=p**2;
       for(let n=0;n<f.data.length;n++){const s=l.data.slice(f.data[n]*l.dims[2],(f.data[n]+1)*l.dims[2]),u=s.slice(5,5+C.length);let h=Math.max(...u);if(C[u.indexOf(h)]!==j)continue;let y=s.slice(0,4);y=o([y[0]-.5*y[2],y[1]-.5*y[3],y[2],y[3]],R);const v=new e.Tensor("float32",new Float32Array([...y,...s.slice(5+C.length)])),_=new e.Tensor("float32",new Float32Array([R,y[0],y[1],y[2],y[3],...d("#FF37C7",120)])),x=(await a.run({detection:v,mask:c,config:_}))[a.outputNames[0]],T=new t.Z(R,R);T.bitmap.data=x.data;const E=Array.from({length:4},(()=>Array.from({length:4},(()=>0))));T.scan(0,0,R,R,(function(t,e,n){const r=Math.floor(t/p),i=Math.floor(e/p);this.bitmap.data[n+3]>0&&(E[i][r]+=1)}));for(let t=0;t<16;t++)E[Math.floor(t/4)][t%4]/m>.1&&(M[t]=!0)}}
     let B=0;console.log(M);
-    for(let t=0;t<M.length;t++)if(M[t]){B++;if(!x(P[t])){i(P[t]);await dynamicDelay("click")}}
+    const q=new WeakSet;
+    for(let t=0;t<M.length;t++)if(M[t]){B++;const H=P[t];if(!H||q.has(H))continue;if(!x(H)){q.add(H);await i(H);await dynamicDelay("click")}}
     for(const t of E)O.push(t),O.length>9&&O.shift();
 
     await dynamicDelay("verify");
